@@ -457,7 +457,7 @@ export default function Workspace({ userId, name }: { userId: string; name: stri
       { id: 'sidebar', label: 'Toggle sidebar', icon: <PanelLeft size={15} />, hint: keys('Mod+\\'), run: () => setCollapsed((c) => !c) },
       { id: 'light', label: 'Switch to light theme', icon: <Sun size={15} />, keywords: 'appearance mode', run: () => applyTheme('light') },
       { id: 'dark', label: 'Switch to dark theme', icon: <Moon size={15} />, keywords: 'appearance mode', run: () => applyTheme('dark') },
-      { id: 'settings', label: 'Settings', icon: <SettingsIcon size={15} />, hint: keys('Mod+,'), keywords: 'preferences font width code theme tab', run: () => setSettingsOpen(true) },
+      { id: 'settings', label: 'Settings', icon: <SettingsIcon size={15} />, hint: keys('Mod+,'), keywords: 'preferences font width colors theme code tab', run: () => setSettingsOpen(true) },
       { id: 'shortcuts', label: 'Keyboard shortcuts', icon: <Keyboard size={15} />, hint: keys('Mod+/'), keywords: 'keys help', run: () => setShortcutsOpen(true) },
       { id: 'signout', label: 'Sign out', icon: <LogOut size={15} />, keywords: 'log out', run: signOut },
     ];
@@ -488,7 +488,7 @@ export default function Workspace({ userId, name }: { userId: string; name: stri
 
   return (
     <div className={`app${collapsed ? ' sidebar-collapsed' : ''}`} data-view={mobileView}
-      data-code-theme={settings.codeTheme} style={settingsStyle(settings)}>
+      style={settingsStyle(settings)}>
       <Sidebar
         name={name}
         loading={loading}

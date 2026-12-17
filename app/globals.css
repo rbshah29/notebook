@@ -26,21 +26,11 @@
   --mark: rgba(250, 204, 21, 0.38);
   --selection: rgba(59, 99, 217, 0.18);
   --code-bg: #e9ecea;
-  /* Syntax colors (VS Code Light+) */
-  --syn-keyword: #af00db;
-  --syn-storage: #0000ff;
-  --syn-string: #a31515;
-  --syn-number: #098658;
-  --syn-comment: #008000;
-  --syn-function: #795e26;
-  --syn-type: #267f99;
-  --syn-variable: #001080;
-  --syn-tag: #800000;
-  --syn-attr: #e50000;
-  --syn-regexp: #811f3f;
-  --syn-meta: #0000ff;
-  --syn-added: #098658;
-  --syn-deleted: #a31515;
+  /* Syntax colors (GitHub light) */
+  --syn-keyword: #cf222e; --syn-storage: #0550ae; --syn-string: #0a3069; --syn-number: #0550ae;
+  --syn-comment: #59636e; --syn-function: #8250df; --syn-type: #953800; --syn-variable: #0550ae;
+  --syn-tag: #116329; --syn-attr: #0550ae; --syn-regexp: #116329; --syn-meta: #0550ae;
+  --syn-added: #116329; --syn-deleted: #82071e;
   --toast-bg: #1f1f1e;
   --toast-text: #f5f5f4;
   --shadow-sm: 0 1px 2px rgba(15, 15, 15, 0.06);
@@ -80,27 +70,70 @@
   --mark: rgba(250, 204, 21, 0.24);
   --selection: rgba(130, 160, 255, 0.28);
   --code-bg: #222225;
-  /* Syntax colors (VS Code Dark+) */
-  --syn-keyword: #c586c0;
-  --syn-storage: #569cd6;
-  --syn-string: #ce9178;
-  --syn-number: #b5cea8;
-  --syn-comment: #6a9955;
-  --syn-function: #dcdcaa;
-  --syn-type: #4ec9b0;
-  --syn-variable: #9cdcfe;
-  --syn-tag: #569cd6;
-  --syn-attr: #9cdcfe;
-  --syn-regexp: #d16969;
-  --syn-meta: #569cd6;
-  --syn-added: #b5cea8;
-  --syn-deleted: #ce9178;
+  /* Syntax colors (GitHub dark) */
+  --syn-keyword: #ff7b72; --syn-storage: #79c0ff; --syn-string: #a5d6ff; --syn-number: #79c0ff;
+  --syn-comment: #8b949e; --syn-function: #d2a8ff; --syn-type: #ffa657; --syn-variable: #79c0ff;
+  --syn-tag: #7ee787; --syn-attr: #79c0ff; --syn-regexp: #7ee787; --syn-meta: #79c0ff;
+  --syn-added: #aff5b4; --syn-deleted: #ffdcd7;
   --toast-bg: #f4f4f5;
   --toast-text: #18181b;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 24px 64px -12px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
+}
+
+/* ==========================================================================
+   Color palettes (Settings → Appearance). Light and dark mode each have their own choice;
+   data-palette holds the one for the current mode. "Original" is the tokens above.
+   The lists are in lib/theme.ts.
+   ========================================================================== */
+:root[data-palette]:not([data-palette="original"]) {
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --selection: color-mix(in srgb, var(--accent) 22%, transparent);
+  --code-bg: var(--input);
+  --danger: #b2444a;
+  --danger-soft: rgba(178, 68, 74, 0.09);
+  --success: #4a8a63;
+  --warning: #b5803a;
+  --mark: rgba(235, 195, 80, 0.36);
+  --toast-bg: var(--strong);
+  --toast-text: var(--bg);
+}
+:root[data-palette]:not([data-palette="original"])[data-theme="dark"] {
+  --danger: #e58f8f;
+  --danger-soft: rgba(229, 143, 143, 0.12);
+  --success: #7fbf98;
+  --warning: #d9b06c;
+  --mark: rgba(235, 195, 80, 0.22);
+}
+:root[data-palette="sand"] {
+  --bg: #f7f3ec; --sidebar: #efe9df; --surface: #fcfaf5; --hover: #e8e1d5; --active: #e0d8ca; --input: #eee8dd; --border: #e4dccf;
+  --border-strong: #cdc2b1; --text: #403a33; --strong: #2a2520; --muted: #6b6257; --faint: #85796b; --accent: #96572f;
+}
+:root[data-palette="sand"][data-theme="dark"] {
+  --bg: #23201d; --sidebar: #1d1a18; --surface: #2b2724; --hover: #322e2a; --active: #3a3530; --input: #2c2825; --border: #36312c;
+  --border-strong: #4a433c; --text: #d3cabf; --strong: #ece4d9; --muted: #a3988b; --faint: #80766a; --accent: #dba27c;
+}
+:root[data-palette="sage"] {
+  --bg: #f0f4ed; --sidebar: #e6ece2; --surface: #f9fbf7; --hover: #dde5d9; --active: #d3ddce; --input: #e6ece2; --border: #dae2d5;
+  --border-strong: #b9c6b3; --text: #333c34; --strong: #202821; --muted: #586458; --faint: #738072; --accent: #3f7350;
+}
+:root[data-palette="sage"][data-theme="dark"] {
+  --bg: #1d221f; --sidebar: #181c1a; --surface: #252b27; --hover: #2b322e; --active: #333b36; --input: #262c28; --border: #2f3632;
+  --border-strong: #414b45; --text: #c7d0c8; --strong: #e2eae3; --muted: #96a398; --faint: #717e74; --accent: #93c3a0;
+}
+:root[data-palette="mist"] {
+  --bg: #f1f4f8; --sidebar: #e6ebf2; --surface: #fafbfd; --hover: #dde4ed; --active: #d3dce7; --input: #e6ebf1; --border: #dae1ea;
+  --border-strong: #b9c4d2; --text: #343c48; --strong: #212833; --muted: #586374; --faint: #738093; --accent: #44699c;
+}
+:root[data-palette="mist"][data-theme="dark"] {
+  --bg: #1e2229; --sidebar: #191c22; --surface: #262b34; --hover: #2c323c; --active: #343b47; --input: #272c35; --border: #303641;
+  --border-strong: #434b59; --text: #c8cfda; --strong: #e3e8ef; --muted: #97a1b1; --faint: #727d8e; --accent: #94b5de;
+}
+:root[data-palette="lilac"][data-theme="dark"] {
+  --bg: #221f26; --sidebar: #1c1a20; --surface: #2a2630; --hover: #312d38; --active: #393441; --input: #2b2731; --border: #35303c;
+  --border-strong: #49424f; --text: #cfc8d6; --strong: #e8e2ed; --muted: #9f95a9; --faint: #7c7287; --accent: #c2a5de;
 }
 
 /* ==========================================================================
@@ -744,9 +777,9 @@ kbd {
 .tiptap .code-block {
   margin: 1.2em 0;
   border-radius: var(--radius);
-  border: 1px solid var(--code-block-border, var(--border));
-  background: var(--code-block-bg, var(--code-bg));
-  color: var(--code-block-text, var(--text));
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--text);
 }
 .code-block-bar {
   display: flex;
@@ -762,13 +795,13 @@ kbd {
   border: none;
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--code-bar-text, var(--muted));
+  color: var(--muted);
   font: 500 12px var(--font);
   cursor: pointer;
 }
 .code-lang { margin-left: -8px; }
 .code-lang.static { display: inline-flex; align-items: center; cursor: default; }
-.code-lang:not(.static):hover, .code-action:hover { background: color-mix(in srgb, currentColor 12%, transparent); color: var(--code-block-text, var(--text)); }
+.code-lang:not(.static):hover, .code-action:hover { background: color-mix(in srgb, currentColor 12%, transparent); color: var(--text); }
 .code-lang:focus-visible, .code-action:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .code-lang option { background: var(--surface); color: var(--text); }
 .code-actions { display: flex; align-items: center; gap: 2px; opacity: 0; transition: opacity 120ms var(--ease); }
@@ -793,7 +826,7 @@ kbd {
   margin-left: calc(-1 * var(--ln-width, 1ch) - 20px);
   margin-right: 20px;
   text-align: right;
-  color: var(--code-ln, var(--faint));
+  color: var(--faint);
   user-select: none;
   pointer-events: none;
 }
@@ -923,37 +956,6 @@ kbd {
   .hide-narrow, .scratch-badge { display: none; }
 }
 @media (hover: none) { .search-kbd { display: none; } }
-
-/* ==========================================================================
-   Code themes (Settings → Code blocks). "vscode" uses the tokens at the top.
-   ========================================================================== */
-[data-code-theme="github"] {
-  --syn-keyword: #cf222e; --syn-storage: #0550ae; --syn-string: #0a3069; --syn-number: #0550ae;
-  --syn-comment: #6e7781; --syn-function: #8250df; --syn-type: #953800; --syn-variable: #0550ae;
-  --syn-tag: #116329; --syn-attr: #0550ae; --syn-regexp: #116329; --syn-meta: #0550ae;
-  --syn-added: #116329; --syn-deleted: #82071e;
-}
-:root[data-theme="dark"] [data-code-theme="github"] {
-  --syn-keyword: #ff7b72; --syn-storage: #79c0ff; --syn-string: #a5d6ff; --syn-number: #79c0ff;
-  --syn-comment: #8b949e; --syn-function: #d2a8ff; --syn-type: #ffa657; --syn-variable: #79c0ff;
-  --syn-tag: #7ee787; --syn-attr: #79c0ff; --syn-regexp: #7ee787; --syn-meta: #79c0ff;
-  --syn-added: #aff5b4; --syn-deleted: #ffdcd7;
-}
-/* One Dark and Monokai are dark in both app themes. */
-[data-code-theme="one-dark"] {
-  --code-block-bg: #282c34; --code-block-text: #abb2bf; --code-block-border: #3b4048; --code-bar-text: #7f848e; --code-ln: #495162;
-  --syn-keyword: #c678dd; --syn-storage: #d19a66; --syn-string: #98c379; --syn-number: #d19a66;
-  --syn-comment: #7f848e; --syn-function: #61afef; --syn-type: #e5c07b; --syn-variable: #e06c75;
-  --syn-tag: #e06c75; --syn-attr: #d19a66; --syn-regexp: #56b6c2; --syn-meta: #61afef;
-  --syn-added: #98c379; --syn-deleted: #e06c75;
-}
-[data-code-theme="monokai"] {
-  --code-block-bg: #272822; --code-block-text: #f8f8f2; --code-block-border: #3e3d32; --code-bar-text: #a59f85; --code-ln: #75715e;
-  --syn-keyword: #f92672; --syn-storage: #66d9ef; --syn-string: #e6db74; --syn-number: #ae81ff;
-  --syn-comment: #75715e; --syn-function: #a6e22e; --syn-type: #66d9ef; --syn-variable: #fd971f;
-  --syn-tag: #f92672; --syn-attr: #a6e22e; --syn-regexp: #e6db74; --syn-meta: #75715e;
-  --syn-added: #a6e22e; --syn-deleted: #f92672;
-}
 
 /* ==========================================================================
    Editor blocks
@@ -1112,6 +1114,12 @@ button.callout-btn:hover, button.callout-btn[aria-expanded="true"] { background:
   cursor: pointer;
   transition: background-color 150ms;
 }
+.palettes { display: flex; flex-wrap: wrap; gap: 6px; }
+.palette-option { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px 0 7px; border: 1px solid var(--border-strong); border-radius: var(--radius); font-size: 13px; color: var(--muted); }
+.palette-option:hover { background: var(--hover); }
+.palette-option.on { border-color: var(--accent); background: var(--accent-soft); color: var(--strong); }
+.palette-chip { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 0 1px var(--border-strong); }
+.palette-chip::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--chip-accent); }
 .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-sm); transition: transform 150ms var(--ease); }
 .switch:checked { background: var(--accent); }
 .switch:checked::after { transform: translateX(14px); }

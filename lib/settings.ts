@@ -1,14 +1,12 @@
 'use client';
 import { useSyncExternalStore } from 'react';
 
-export type CodeTheme = 'vscode' | 'github' | 'one-dark' | 'monokai';
 export type GeminiModel = 'gemini-3.8-flash' | 'gemini-flash-latest' | 'gemini-4-argon';
 
 /** Per-device editor preferences. Note data never lives here. */
 export type Settings = {
   fontSize: 'small' | 'medium' | 'large';
   width: 'narrow' | 'normal' | 'wide' | 'full';
-  codeTheme: CodeTheme;
   tabSize: 2 | 4;
   lineNumbers: boolean;
   wordWrap: boolean;
@@ -20,7 +18,6 @@ export type Settings = {
 export const DEFAULT_SETTINGS: Settings = {
   fontSize: 'medium',
   width: 'full',
-  codeTheme: 'vscode',
   tabSize: 4,
   lineNumbers: false,
   wordWrap: false,

@@ -60,7 +60,7 @@ function selectedLines(state: EditorState, type: NodeType) {
 }
 
 /**
- * Code block with VS Code–style syntax colors, a language picker, optional line numbers and
+ * Code block with GitHub syntax colors, a language picker, optional line numbers and
  * word wrap, Tab / Shift+Tab indentation, Enter that keeps (and after `{`, `:`… adds)
  * indentation, and pastes that arrive as code.
  */

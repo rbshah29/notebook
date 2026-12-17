@@ -3,7 +3,8 @@ import { useState } from 'react';
 import Dialog from '@/components/ui/Dialog';
 import { useAiAllowed } from '@/lib/gemini';
 import { updateSettings, useSettings, type Settings } from '@/lib/settings';
-import { applyTheme, readTheme, type ThemePreference } from '@/lib/theme';
+import { applyPalette, applyTheme, PALETTES, readPalette, readTheme, type Mode, type ThemePreference } from '@/lib/theme';
+import { useMode } from '@/lib/useMode';
 
 function Segmented<T extends string | number>({ label, value, options, onChange }: {
   label: string;
@@ -44,9 +45,34 @@ function Toggle({ label, hint, checked, onChange }: {
 /** Mounts with the dialog, so it picks up a theme changed from the account menu meanwhile. */
 function ThemeSetting() {
   const [theme, setTheme] = useState<ThemePreference>(readTheme);
+  const mode = useMode();
   return (
-    <Segmented label="Theme" value={theme} onChange={(t) => { setTheme(t); applyTheme(t); }}
-      options={[{ value: 'system', label: 'System' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
+    <>
+      <Segmented label="Theme" value={theme} onChange={(t) => { setTheme(t); applyTheme(t); }}
+        options={[{ value: 'system', label: 'System' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
+      <PaletteSetting key={mode} mode={mode} />
+    </>
+  );
+}
+
+/** Colors for the mode on screen; the other mode keeps its own choice. Options preview background and accent. */
+function PaletteSetting({ mode }: { mode: Mode }) {
+  const [palette, setPalette] = useState(() => readPalette(mode));
+  return (
+    <div className="setting">
+      <span className="setting-label" id="set-palette">Colors</span>
+      <div className="palettes" role="radiogroup" aria-labelledby="set-palette">
+        {PALETTES[mode].map(({ value, label, colors: [background, accent] }) => (
+          <button key={value} type="button" role="radio" aria-checked={value === palette}
+            className={`palette-option${value === palette ? ' on' : ''}`}
+            onClick={() => { setPalette(value); applyPalette(mode, value); }}>
+            <span className="palette-chip" aria-hidden
+              style={{ background, '--chip-accent': accent } as React.CSSProperties} />
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -68,8 +94,6 @@ export default function SettingsDialog({ open, onClose }: { open: boolean; onClo
       </section>
       <section className="settings-group">
         <h3>Code blocks</h3>
-        <Segmented label="Color theme" value={s.codeTheme} onChange={set('codeTheme')}
-          options={[{ value: 'vscode', label: 'VS Code' }, { value: 'github', label: 'GitHub' }, { value: 'one-dark', label: 'One Dark' }, { value: 'monokai', label: 'Monokai' }]} />
         <Segmented label="Tab size" value={s.tabSize} onChange={set('tabSize')}
           options={[{ value: 2, label: '2 spaces' }, { value: 4, label: '4 spaces' }]} />
         <Toggle label="Line numbers" hint="Default for blocks you haven’t changed" checked={s.lineNumbers} onChange={set('lineNumbers')} />

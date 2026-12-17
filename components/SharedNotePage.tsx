@@ -43,7 +43,7 @@ export default function SharedNotePage({ link }: { link: ShareLink | null }) {
   }, [state]);
 
   return (
-    <div className="share-page" data-code-theme={settings.codeTheme} style={settingsStyle(settings)}>
+    <div className="share-page" style={settingsStyle(settings)}>
       <header className="share-bar">
         <Link className="share-brand" href="/">Notebook</Link>
         <span className="share-badge">Read only</span>
