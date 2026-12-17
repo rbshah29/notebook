@@ -8,6 +8,7 @@ import {
 import { getSupabase } from '@/lib/supabase';
 import {
   fetchNotes, createNote, deleteNote, updateNote, toPlainText, SCRATCH_ID, type Note, type NotePatch,
+  shareUrl, type ShareState,
 } from '@/lib/notes';
 import {
   lockNote, unlockNote, saveLockedNote, removeNoteLock, deleteLockedNote, lockErrorMessage,
@@ -236,11 +237,11 @@ export default function Workspace({ userId, name }: { userId: string; name: stri
     });
   }, [currentNote, setPinnedList, commitDelete, select, toast]);
 
-  const onShared = useCallback((id: string, token: string | null) => {
-    setNotes((all) => all?.map((n) => (n.id === id ? { ...n, share_token: token } : n)) ?? all);
-    if (token) {
-      navigator.clipboard.writeText(`${window.location.origin}/share#${token}`).then(
-        () => toast({ tone: 'success', message: 'Link created and copied' }), () => {});
+  const onShared = useCallback((id: string, share: ShareState) => {
+    setNotes((all) => all?.map((n) => (n.id === id ? { ...n, ...share } : n)) ?? all);
+    if (share.share_token) {
+      navigator.clipboard.writeText(shareUrl(share)).then(
+        () => toast({ tone: 'success', message: 'Link copied' }), () => {});
     } else toast({ message: 'Sharing turned off. The old link no longer works.' });
   }, [toast]);
 
@@ -283,7 +284,7 @@ export default function Workspace({ userId, name }: { userId: string; name: stri
       const { content } = editorRef.current.snapshot();
       const r = await lockNote(id, pin, content);
       if (!r.ok) return lockErrorMessage(r);
-      setNotes((all) => all?.map((n) => (n.id === id ? { ...n, content: null, is_locked: true, share_token: null } : n)) ?? all);
+      setNotes((all) => all?.map((n) => (n.id === id ? { ...n, content: null, is_locked: true, share_token: null, share_slug: null } : n)) ?? all);
       if (isOpen) setUnlocked({ id, pin, content });
       toast({ tone: 'success', message: isOpen ? 'Note locked. It locks again when you leave it.' : 'Note locked' });
     } else if (kind === 'remove') {

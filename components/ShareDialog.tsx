@@ -2,20 +2,22 @@
 import { useState } from 'react';
 import { Globe, Copy, Check, ExternalLink, Lock } from 'lucide-react';
 import Dialog from '@/components/ui/Dialog';
-import { setShareToken, shareUrl, sharingAvailable, type Note } from '@/lib/notes';
+import { customLinksAvailable, setShareSlug, setShareToken, shareUrl, sharingAvailable, type Note, type ShareState } from '@/lib/notes';
+import { normalizeSlug, slugError, SLUG_MAX } from '@/lib/slug';
 
 export default function ShareDialog({ note, open, onClose, onShared }: {
   note: Note | null;
   open: boolean;
   onClose: () => void;
-  /** Called after the token changed in Supabase. */
-  onShared: (id: string, token: string | null) => void;
+  /** Called after the link changed in Supabase. */
+  onShared: (id: string, share: ShareState) => void;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const token = note?.share_token ?? null;
-  const url = token ? shareUrl(token) : '';
+  const slug = note?.share_slug ?? null;
+  const url = token ? shareUrl({ share_token: token, share_slug: slug }) : '';
 
   async function change(next: string | null) {
     if (!note) return;
@@ -24,7 +26,8 @@ export default function ShareDialog({ note, open, onClose, onShared }: {
     const { error: err } = await setShareToken(note.id, next);
     setBusy(false);
     if (err) return setError(err.message);
-    onShared(note.id, next);
+    // The database drops the custom name when sharing stops.
+    onShared(note.id, { share_token: next, share_slug: null });
   }
 
   function copy() {
@@ -60,6 +63,12 @@ export default function ShareDialog({ note, open, onClose, onShared }: {
                   {copied ? <><Check size={14} /> Copied</> : <><Copy size={14} /> Copy link</>}
                 </button>
               </div>
+              {customLinksAvailable ? (
+                <CustomLink key={`${note!.id}:${slug}`} id={note!.id} slug={slug}
+                  onSaved={(next) => onShared(note!.id, { share_token: token, share_slug: next })} />
+              ) : (
+                <p className="share-hint">To choose your own link name, run <code>supabase/custom-links.sql</code> in Supabase → SQL Editor, then reload.</p>
+              )}
               <div className="share-actions">
                 <a className="btn btn-sm" href={url} target="_blank" rel="noopener noreferrer">
                   <ExternalLink size={14} /> Open
@@ -79,5 +88,45 @@ export default function ShareDialog({ note, open, onClose, onShared }: {
         </>
       )}
     </Dialog>
+  );
+}
+
+/** Edits the custom name of a shared note's link: yoursite.com/<name>. */
+function CustomLink({ id, slug, onSaved }: { id: string; slug: string | null; onSaved: (slug: string | null) => void }) {
+  const [value, setValue] = useState(slug ?? '');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const next = normalizeSlug(value);
+
+  async function save(name: string | null) {
+    const invalid = name === null ? null : slugError(name);
+    if (invalid) return setError(invalid);
+    setBusy(true);
+    setError(null);
+    const { error: err } = await setShareSlug(id, name);
+    setBusy(false);
+    // 23505 = unique violation: another note already uses this name.
+    if (err) return setError(err.code === '23505' ? `“${name}” is already taken. Try another one.` : err.message);
+    onSaved(name);
+  }
+
+  return (
+    <form className="share-custom" onSubmit={(e) => { e.preventDefault(); if (next !== (slug ?? '')) save(next || null); }}>
+      <label htmlFor="share-slug">Custom link</label>
+      <div className="share-link">
+        <div className="share-slug">
+          <span>{window.location.host}/</span>
+          <input id="share-slug" value={value} placeholder="abcd-1" maxLength={SLUG_MAX} autoComplete="off"
+            autoCapitalize="none" spellCheck={false} aria-invalid={!!error} aria-describedby="share-slug-hint"
+            onChange={(e) => { setValue(e.target.value); setError(null); }} />
+        </div>
+        <button className="btn btn-sm" disabled={busy || next === (slug ?? '')}>{busy ? 'Saving…' : 'Save'}</button>
+        {slug && <button type="button" className="btn btn-sm" disabled={busy} onClick={() => save(null)}>Remove</button>}
+      </div>
+      <p id="share-slug-hint" className="share-hint">
+        {slug ? 'Changing or removing this name breaks the old custom link.' : 'Easy to remember, but also easier to guess than the random link.'}
+      </p>
+      {error && <p className="form-error" role="alert">{error}</p>}
+    </form>
   );
 }
